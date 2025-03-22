@@ -3,119 +3,54 @@ import sqlite3
 
 pygame.init()
 window = pygame.display.set_mode((1300, 650))
-window_design = pygame.image.load('вход.png')
-window_design2 = pygame.image.load('основное.png')
+window_design = pygame.image.load('вход.png') # вход и регистрация
+window_design2 = pygame.image.load('основное.png') # данные игрока
 
-error = pygame.image.load('ошибка.png')
-text = ""
+error = pygame.image.load('ошибка.png') # ошибка ввода
+text = "" # текст для ввода данных
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 50)
-input_active = False
-input_active2 = False
-fl_error = False
+input_active = False # вход
+input_active2 = False # регитрация
+fl_error = False # ошибка ввода
 
 flag = True
-flag_start = True
-flag_finish = False
-flag_play1 = False
-level = ''
-fl_level1 = False
-fl_level2 = False
-fl_level3 = False
-fl_level4 = False
-fl_level5 = False
-fl_level6 = False
-k = 0
-x, y = 0, 0
-xp, yp = 455, 0
+flag_start = True # вход и регистрация
+flag_finish = False # данные игрока
+flag_play = False # кнопка играть
+
+swip_1 = pygame.image.load('переход/1.png') # переход на карту
+swip_2 = pygame.image.load('переход/2.png')
+swip_3 = pygame.image.load('переход/3.png')
+swip_4 = pygame.image.load('переход/4.png')
+swip_5 = pygame.image.load('переход/5.png')
+swip_6 = pygame.image.load('переход/6.png')
+swip_7 = pygame.image.load('переход/7.png')
+swip_8 = pygame.image.load('переход/8.png')
+swip_9 = pygame.image.load('переход/9.png')
+SWIP = [swip_1, swip_2, swip_3, swip_4, swip_5, swip_6, swip_7, swip_8, swip_9]
 
 while flag:
-    if flag_start:
+    if flag_start: # вход и регистрация
         window.blit(window_design, (0, 0))
-    if flag_finish:
+    if flag_finish: # данные игрока
+        flag_start = False
         window.blit(window_design2, (0, 0))
-        text_surf = font.render(text, True, (255, 255, 255))
-        window.blit(text_surf, (157, 91))
-        text_surf1 = font.render(level, True, (0, 0, 0))
-        window.blit(text_surf1, (70, 60))
-        if fl_level1:
-            window.blit(level1, (0, 0))
-        if fl_level2:
-            window.blit(level2, (0, 0))
-        if fl_level3:
-            window.blit(level3, (0, 0))
-        if fl_level4:
-            window.blit(level4, (0, 0))
-        if fl_level5:
-            window.blit(level5, (0, 0))
-        if fl_level6:
-            window.blit(level6, (0, 0))
+        text_surf = font.render(text, True, (0, 0, 0)) # имя игрока
+        window.blit(text_surf, (80, 65))
 
-    if flag_play1:
-        while k != 10:
-            for i in range(len(mapp_r)):
-                k += 1
-                for j in range(19):
-                    if mapp_r[i][j] == '0' and mapp[i][j] == '0':
-                        window.fill((0, 0, 0))
-                        window.blit(block2, (x, y))
-                    elif mapp_r[i][j] == '0' and mapp[i][j] == '1':
-                        window.fill((0, 0, 0))
-                        window.blit(block, (x, y))
-                    x += 65
-                x = 0
-                y += 65
-        window.blit(play_down, (xp, yp))
+    if flag_play: # переход на карту
+        for i in range(0, 9):
+            window.blit(SWIP[i], (0, 0))
+            pygame.display.flip()
+            clock.tick(15)
+        flag_play = False
 
-
-    if fl_error:
+    if fl_error: # ошибка ввода
         window.blit(error, (935, 33))
+
     for element in pygame.event.get():
         pos = pygame.mouse.get_pos()
-
-        if 343 <= pos[0] <= 464 and 417 <= pos[1] <= 607 and flag_finish:
-            fl_level1 = True
-            fl_level2 = False
-            fl_level3 = False
-            fl_level4 = False
-            fl_level5 = False
-            fl_level6 = False
-        if 432 <= pos[0] <= 477 and 269 <= pos[1] <= 361 and flag_finish:
-            fl_level1 = False
-            fl_level2 = True
-            fl_level3 = False
-            fl_level4 = False
-            fl_level5 = False
-            fl_level6 = False
-        if 490 <= pos[0] <= 556 and 276 <= pos[1] <= 477 and flag_finish:
-            fl_level1 = False
-            fl_level2 = False
-            fl_level3 = True
-            fl_level4 = False
-            fl_level5 = False
-            fl_level6 = False
-        if 514 <= pos[0] <= 577 and 414 <= pos[1] <= 541 and flag_finish:
-            fl_level1 = False
-            fl_level2 = False
-            fl_level3 = False
-            fl_level4 = True
-            fl_level5 = False
-            fl_level6 = False
-        if 581 <= pos[0] <= 682 and 171 <= pos[1] <= 404 and flag_finish:
-            fl_level1 = False
-            fl_level2 = False
-            fl_level3 = False
-            fl_level4 = False
-            fl_level5 = True
-            fl_level6 = False
-        if 269 <= pos[0] <= 375 and 141 <= pos[1] <= 377 and flag_finish:
-            fl_level1 = False
-            fl_level2 = False
-            fl_level3 = False
-            fl_level4 = False
-            fl_level5 = False
-            fl_level6 = True
-
         if element.type == pygame.QUIT:
             flag = False
             pygame.quit()
@@ -124,44 +59,21 @@ while flag:
         elif element.type == pygame.MOUSEBUTTONDOWN:
             pos1 = element.pos
             text = ""
-            if 957 <= pos1[0] <= 1236  and 206 <= pos1[1] <= 227 and flag_start:
+            if 1053 <= pos[0] <= 1300 and 450 <= pos[1] <= 650 and flag_finish: # переход на карту
+                flag_play = True
+                flag_finish = False
+
+            if 957 <= pos1[0] <= 1236  and 206 <= pos1[1] <= 227 and flag_start: # вход
                 text = ""
                 input_active2 = False
                 input_active = True
 
-            if 957 <= pos1[0] <= 1236  and 400 <= pos1[1] <= 427 and flag_start:
+            if 957 <= pos1[0] <= 1236  and 400 <= pos1[1] <= 427 and flag_start: # регитрация
                 text = ""
                 input_active = False
                 input_active2 = True
 
-            if 343 <= pos1[0] <= 464 and 417 <= pos1[1] <= 607 and flag_finish:
-                fl_level1 = False
-                flag_finish = False
-                flag_start = False
-            if 432 <= pos1[0] <= 477 and 269 <= pos1[1] <= 361 and flag_finish:
-                fl_level2 = False
-                flag_finish = False
-                flag_start = False
-            if 490 <= pos1[0] <= 556 and 276 <= pos1[1] <= 477 and flag_finish:
-                fl_level3 = False
-                flag_finish = False
-                flag_start = False
-            if 514 <= pos1[0] <= 577 and 414 <= pos1[1] <= 541 and flag_finish:
-                fl_level4 = False
-                flag_finish = False
-                flag_start = False
-            if 581 <= pos1[0] <= 682 and 171 <= pos1[1] <= 404 and flag_finish:
-                fl_level5 = False
-                flag_play1 = True
-                flag_finish = False
-                flag_start = False
-            if 269 <= pos1[0] <= 375 and 141 <= pos1[1] <= 377 and flag_finish:
-                fl_level6 = False
-                flag_finish = False
-                flag_start = False
-
-
-        elif element.type == pygame.KEYDOWN and input_active:
+        elif element.type == pygame.KEYDOWN and input_active: # вход
             if element.key == pygame.K_RETURN:
                 fl_error = False
                 connection = sqlite3.connect('BD')
@@ -172,10 +84,10 @@ while flag:
                 records = cursor.fetchall()
                 if len(records) == 0:
                     sqlite_insert_with_param = """INSERT INTO players
-                                                                      (id, level, opat, level_game)
+                                                                      (id, heart, boost)
                                                                       VALUES
-                                                                      (?, ?, ?, ?);"""
-                    data_tuple = (text, 1, 0, 1)
+                                                                      (?, ?, ?);"""
+                    data_tuple = (text, 1, 1)
                     cursor.execute(sqlite_insert_with_param, data_tuple)
                     connection.commit()
                     cursor.close()
@@ -191,11 +103,10 @@ while flag:
                         cursor.close()
                     else:
                         sqlite_insert_with_param = """INSERT INTO players
-                                                  (id, level, opat, level_game)
+                                                  (id, heart, boost)
                                                   VALUES
-                                                  (?, ?, ?, ?);"""
-                        data_tuple = (text, 1, 0, 1)
-                        level = '1'
+                                                  (?, ?, ?);"""
+                        data_tuple = (text, 1, 1)
                         cursor.execute(sqlite_insert_with_param, data_tuple)
                         connection.commit()
                         cursor.close()
@@ -207,7 +118,7 @@ while flag:
                 if len(text) < 10:
                     text += element.unicode
 
-        elif element.type == pygame.KEYDOWN and input_active2:
+        elif element.type == pygame.KEYDOWN and input_active2: # регитрация
             if element.key == pygame.K_RETURN:
                 fl_error = False
                 input_active2 = False
@@ -235,10 +146,10 @@ while flag:
             else:
                 if len(text) < 10:
                     text += element.unicode
-    if input_active:
+    if input_active: # вход
         text_surf = font.render(text, True, (75, 0, 130))
         window.blit(text_surf, (957, 198))
-    if input_active2:
+    if input_active2: # регитрация
         text_surf = font.render(text, True, (75, 0, 130))
         window.blit(text_surf, (957, 399))
     pygame.display.flip()
