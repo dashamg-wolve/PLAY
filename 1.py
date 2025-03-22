@@ -1,6 +1,8 @@
 import pygame
 import sqlite3
+import time
 
+flag_time = True
 pygame.init()
 window = pygame.display.set_mode((1300, 650))
 window_design = pygame.image.load('вход.png') # вход и регистрация
@@ -30,21 +32,46 @@ swip_8 = pygame.image.load('переход/8.png')
 swip_9 = pygame.image.load('переход/9.png')
 SWIP = [swip_1, swip_2, swip_3, swip_4, swip_5, swip_6, swip_7, swip_8, swip_9]
 
+levels = pygame.image.load('уровни.png') # карта
+
+blink_1 = pygame.image.load('моргание/1.png') # моргание
+blink_2 = pygame.image.load('моргание/2.png')
+blink_3 = pygame.image.load('моргание/3.png')
+blink_4 = pygame.image.load('моргание/4.png')
+blink_5 = pygame.image.load('моргание/5.png')
+blink_6 = pygame.image.load('моргание/6.png')
+blink_7 = pygame.image.load('моргание/7.png')
+blink_8 = pygame.image.load('моргание/8.png')
+BLINK = [blink_1, blink_2, blink_3, blink_4, blink_5, blink_6, blink_7, blink_8]
+
 while flag:
     if flag_start: # вход и регистрация
         window.blit(window_design, (0, 0))
     if flag_finish: # данные игрока
         flag_start = False
+        if flag_time: # промежуток времени для моргания
+            start = time.time()
+            flag_time = False
         window.blit(window_design2, (0, 0))
         text_surf = font.render(text, True, (0, 0, 0)) # имя игрока
-        window.blit(text_surf, (80, 65))
+        window.blit(text_surf, (60, 65))
+        elapsed = time.time()
+        if elapsed-start>3:
+            for i in range(0, 8):
+                window.blit(BLINK[i], (0, 0))
+                window.blit(text_surf, (60, 65))
+                pygame.display.flip()
+                clock.tick(17)
+            flag_time=True
 
     if flag_play: # переход на карту
         for i in range(0, 9):
             window.blit(SWIP[i], (0, 0))
             pygame.display.flip()
             clock.tick(15)
+        clock.tick(5)
         flag_play = False
+        window.blit(levels, (0, 0))
 
     if fl_error: # ошибка ввода
         window.blit(error, (935, 33))
