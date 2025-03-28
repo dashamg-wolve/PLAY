@@ -14,6 +14,13 @@ window_design3 = pygame.image.load('основное2.png')
 
 error = pygame.image.load('ошибка.png') # ошибка ввода
 text = "" # текст для ввода данных
+text_heart = ""
+text_boost = ""
+text_heart2 = ""
+text_boost2 = ""
+text_up = ""
+text_up2 = ""
+text_money = ""
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 50)
 input_active = False # вход
@@ -147,6 +154,21 @@ enemy1 = pygame.image.load('враги/враг1.png')
 enemy2 = pygame.image.load('враги/враг2.png')
 enemy3 = pygame.image.load('враги/враг3.png')
 
+anim_enemy1_1 = pygame.image.load('враги/враг1/1.png')
+anim_enemy1_2 = pygame.image.load('враги/враг1/2.png')
+ANIM_ENEMY1 = [enemy1, anim_enemy1_1, anim_enemy1_2]
+
+anim_enemy2_1 = pygame.image.load('враги/враг2/1.png')
+anim_enemy2_2 = pygame.image.load('враги/враг2/2.png')
+ANIM_ENEMY2 = [enemy2, anim_enemy2_1, anim_enemy2_2]
+
+anim_enemy3_1 = pygame.image.load('враги/враг3/1.png')
+anim_enemy3_2 = pygame.image.load('враги/враг3/2.png')
+ANIM_ENEMY3 = [enemy3, anim_enemy3_1, anim_enemy3_2]
+
+minus_life1 = pygame.image.load('-жизнь/игрок.png')
+minus_life2 = pygame.image.load('-жизнь/враг1.png')
+
 X = 0
 Xsp = 0
 Q = False
@@ -179,6 +201,8 @@ def block_check(m_t, m_b, ln):
     for i in range(ln-6, ln):
         if m_b[i]=='1':
             window.blit(enemy1, (t, 202))
+        if m_b[i]=='m':
+            window.blit(minus_life1, (t, 202))
         if Q and m_b[i]=='r':
             window.blit(board_right1, (t, 202))
         elif m_b[i]=='r':
@@ -269,6 +293,22 @@ def board_down(m_t, Xsp, ln):
         block_check(m_t, m_b, ln)
         clock.tick(5)
 
+def anim_enemy(m_t, m_b, ln, Xsp, X):
+    if 'r' in m_b:
+        ind = m_b.index('r')
+        w = (Xsp+1) * 217.5
+        if m_b[ind+1]=='1':
+            for i in range(3):
+                window.blit(ANIM_ENEMY1[i], (w, 202))
+                pygame.display.flip()
+                m_b = m_b[:X]+'rx'+m_b[X+2:]
+                block_check(m_t, m_b, ln)
+                clock.tick(5)
+            m_b = m_b[:X] + 'm1' + m_b[X + 2:]
+            block_check(m_t, m_b, ln)
+            pygame.display.flip()
+            clock.tick(5)
+
 while flag:
     if flag_start: # вход и регистрация
         window.blit(window_design, (0, 0))
@@ -296,11 +336,32 @@ while flag:
             window.blit(window_design3, (0, 0))
         text_surf = font.render(text, True, (0, 0, 0)) # имя игрока
         window.blit(text_surf, (60, 65))
+        text_surf2 = font.render(text_heart, True, (0, 0, 0))  # жизнь 1
+        text_surf3 = font.render(text_boost, True, (0, 0, 0))  # буст 1
+        text_surf4 = font.render(text_heart2, True, (0, 0, 0))  # жизнь 2
+        text_surf5 = font.render(text_boost2, True, (0, 0, 0))  # буст 2
+        text_surf6 = font.render(text_up, True, (0, 0, 0))  # улучшить 1
+        text_surf7 = font.render(text_up2, True, (0, 0, 0))  # улучшить 2
+        text_surf8 = font.render(text_money, True, (0, 0, 0))  # деньги
+        window.blit(text_surf8, (132, 155))
         elapsed = time.time()
+        if player1:
+            window.blit(text_surf2, (1155, 60))
+            window.blit(text_surf3, (1155, 149))
+            window.blit(text_surf6, (159, 562))
+        if player2:
+            window.blit(text_surf4, (1155, 60))
+            window.blit(text_surf5, (1155, 149))
+            window.blit(text_surf7, (159, 562))
+
         if elapsed-start>3 and player1:
             for i in range(0, 8):
                 window.blit(BLINK[i], (0, 0))
                 window.blit(text_surf, (60, 65))
+                window.blit(text_surf8, (132, 155))
+                window.blit(text_surf2, (1155, 60))
+                window.blit(text_surf3, (1155, 149))
+                window.blit(text_surf6, (159, 562))
                 pygame.display.flip()
                 clock.tick(17)
             flag_time=True
@@ -308,6 +369,10 @@ while flag:
             for i in range(0, 8):
                 window.blit(BLINK2[i], (0, 0))
                 window.blit(text_surf, (60, 65))
+                window.blit(text_surf8, (132, 155))
+                window.blit(text_surf4, (1155, 60))
+                window.blit(text_surf5, (1155, 149))
+                window.blit(text_surf7, (159, 562))
                 pygame.display.flip()
                 clock.tick(17)
             flag_time=True
@@ -322,7 +387,8 @@ while flag:
         flag_levels = True
 
     if level_0:
-        flag_levels = False
+        anim_enemy(map_three0, map_bust0, ln, Xsp, X)
+        flag_levels = False # движение игрока
         if Xsp==3 and right and ln<26:
             right = False
             ln+=1
@@ -469,13 +535,11 @@ while flag:
 
             if (((270 <= pos[0] <= 325 and 294 <= pos[1] <= 348) or
                     (956 <= pos[0] <= 1022 and 294 <= pos[1] <= 348)) and flag_finish and player1):
-                print(1)
                 player2 = True
                 player1 = False
 
             elif (((270 <= pos[0] <= 325 and 294 <= pos[1] <= 348) or
                     (956 <= pos[0] <= 1022 and 294 <= pos[1] <= 348)) and flag_finish and player2):
-                print(2)
                 player1 = True
                 player2 = False
 
@@ -502,10 +566,10 @@ while flag:
                 records = cursor.fetchall()
                 if len(records) == 0:
                     sqlite_insert_with_param = """INSERT INTO players
-                                                                      (id, heart, boost)
+                                                                      (id, heart, boost, heart2, boost2, up, up2, money)
                                                                       VALUES
-                                                                      (?, ?, ?);"""
-                    data_tuple = (text, 1, 1)
+                                                                      (?, ?, ?, ?, ?, ?, ?, ?);"""
+                    data_tuple = (text, 3, 1, 3, 1, 100, 100, 0)
                     cursor.execute(sqlite_insert_with_param, data_tuple)
                     connection.commit()
                     cursor.close()
@@ -521,10 +585,10 @@ while flag:
                         cursor.close()
                     else:
                         sqlite_insert_with_param = """INSERT INTO players
-                                                  (id, heart, boost)
+                                                  (id, heart, boost, heart2, boost2, up, up2, money)
                                                   VALUES
-                                                  (?, ?, ?);"""
-                        data_tuple = (text, 1, 1)
+                                                  (?, ?, ?, ?, ?, ?, ?, ?);"""
+                        data_tuple = (text, 3, 1, 3, 1, 100, 100, 0)
                         cursor.execute(sqlite_insert_with_param, data_tuple)
                         connection.commit()
                         cursor.close()
@@ -548,12 +612,30 @@ while flag:
                 cursor.execute(sqlite_select_query)
                 records = cursor.fetchall()
                 t = []
-                lev = []
+                heart = []
+                boost = []
+                heart2 = []
+                boost2 = []
+                up = []
+                up2 = []
+                mon = []
                 for row in records:
                     t.append(row[0])
-                    lev.append(row[1])
+                    heart.append(row[1])
+                    boost.append(row[2])
+                    heart2.append(row[3])
+                    boost2.append(row[4])
+                    up.append(row[5])
+                    up2.append(row[6])
+                    mon.append(row[7])
                 if text in t:
-                    level = str(lev[t.index(text)])
+                    text_heart = str(heart[t.index(text)])
+                    text_boost = str(boost[t.index(text)])
+                    text_heart2 = str(heart2[t.index(text)])
+                    text_boost2 = str(boost2[t.index(text)])
+                    text_up = str(up[t.index(text)])
+                    text_up2 = str(up2[t.index(text)])
+                    text_money = str(mon[t.index(text)])
                     fl_error = False
                     connection.commit()
                     cursor.close()
