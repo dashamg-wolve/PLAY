@@ -70,6 +70,7 @@ player1 = True
 player2 = False
 
 block = pygame.image.load('блок.png')
+block2 = pygame.image.load('блок2.png')
 mainblock = pygame.image.load('оснблок.png')
 mainblock_1 = pygame.image.load('оснблок_1.png')
 mainblock2 = pygame.image.load('оснблок2.png')
@@ -121,6 +122,42 @@ left_15 = pygame.image.load('влево1/15.png')
 LEFT = [left_1, left_2, left_3, left_4, left_5, left_6, left_7, left_8, left_9,
          left_10, left_11, left_12, left_13, left_14, left_15]
 
+right2_1 = pygame.image.load('вправо2/1.png')
+right2_2 = pygame.image.load('вправо2/2.png')
+right2_3 = pygame.image.load('вправо2/3.png')
+right2_4 = pygame.image.load('вправо2/4.png')
+right2_5 = pygame.image.load('вправо2/5.png')
+right2_6 = pygame.image.load('вправо2/6.png')
+right2_7 = pygame.image.load('вправо2/7.png')
+right2_8 = pygame.image.load('вправо2/8.png')
+right2_9 = pygame.image.load('вправо2/9.png')
+right2_10 = pygame.image.load('вправо2/10.png')
+right2_11 = pygame.image.load('вправо2/11.png')
+right2_12 = pygame.image.load('вправо2/12.png')
+right2_13 = pygame.image.load('вправо2/13.png')
+right2_14 = pygame.image.load('вправо2/14.png')
+right2_15 = pygame.image.load('вправо2/15.png')
+RIGHT2 = [right2_1, right2_2, right2_3, right2_4, right2_5, right2_6, right2_7, right2_8, right2_9,
+         right2_10, right2_11, right2_12, right2_13, right2_14, right2_15]
+
+left2_1 = pygame.image.load('влево2/1.png')
+left2_2 = pygame.image.load('влево2/2.png')
+left2_3 = pygame.image.load('влево2/3.png')
+left2_4 = pygame.image.load('влево2/4.png')
+left2_5 = pygame.image.load('влево2/5.png')
+left2_6 = pygame.image.load('влево2/6.png')
+left2_7 = pygame.image.load('влево2/7.png')
+left2_8 = pygame.image.load('влево2/8.png')
+left2_9 = pygame.image.load('влево2/9.png')
+left2_10 = pygame.image.load('влево2/10.png')
+left2_11 = pygame.image.load('влево2/11.png')
+left2_12 = pygame.image.load('влево2/12.png')
+left2_13 = pygame.image.load('влево2/13.png')
+left2_14 = pygame.image.load('влево2/14.png')
+left2_15 = pygame.image.load('влево2/15.png')
+LEFT2 = [left2_1, left2_2, left2_3, left2_4, left2_5, left2_6, left2_7, left2_8, left2_9,
+         left2_10, left2_11, left2_12, left2_13, left2_14, left2_15]
+
 app_board1 = pygame.image.load('появление доски/1.png')
 app_board2 = pygame.image.load('появление доски/2.png')
 app_board3 = pygame.image.load('появление доски/3.png')
@@ -134,6 +171,16 @@ app_board10 = pygame.image.load('появление доски/10.png')
 app_board11 = pygame.image.load('появление доски/11.png')
 APP_BOARD = [app_board1, app_board2, app_board3, app_board4, app_board5, app_board6, app_board7,
              app_board8, app_board9, app_board10, app_board11]
+
+app_sword1 = pygame.image.load('появление меча/1.png')
+app_sword2 = pygame.image.load('появление меча/2.png')
+app_sword3 = pygame.image.load('появление меча/3.png')
+APP_SWORD = [app_sword1, app_sword2, app_sword3]
+
+app_fight1 = pygame.image.load('атака/1.png')
+app_fight2 = pygame.image.load('атака/2.png')
+app_fight3 = pygame.image.load('атака/3.png')
+APP_FIGHT = [app_fight1, app_fight2, app_fight3]
 
 board_right1 = pygame.image.load('доска вправо/1.png')
 board_right2 = pygame.image.load('доска вправо/2.png')
@@ -171,9 +218,12 @@ minus_life2 = pygame.image.load('-жизнь/враг1.png')
 
 X = 0
 Xsp = 0
-Q = False
+Q1 = False
+Q2 = False
 right = False
 left = False
+PLAYER1 = True
+PLAYER2 = False
 
 map_three0 = ['xx0xxxxxxxxxxxxxxxxxxxxxxx',
              '12121212121212121212121212',
@@ -182,7 +232,14 @@ map_bust0 = 'rxxx1xxx1xxxxxxxxx1xxxxxxx'
 ln=6
 
 def block_check(m_t, m_b, ln):
-    window.blit(block, (0, 0))
+    if PLAYER1:
+        window.blit(block, (0, 0))
+        window.blit(text_surf2, (65, 25))
+        window.blit(text_surf3, (65, 75))
+    if PLAYER2:
+        window.blit(block2, (0, 0))
+        window.blit(text_surf4, (65, 25))
+        window.blit(text_surf5, (65, 75))
     k = 0
     for i in m_t:
         r = 0
@@ -203,14 +260,22 @@ def block_check(m_t, m_b, ln):
             window.blit(enemy1, (t, 202))
         if m_b[i]=='m':
             window.blit(minus_life1, (t, 202))
-        if Q and m_b[i]=='r':
+
+        if Q1 and m_b[i]=='r':
             window.blit(board_right1, (t, 202))
-        elif m_b[i]=='r':
+        elif Q2 and m_b[i]=='r':
+            window.blit(app_sword3, (t, 202))
+        elif m_b[i]=='r' and PLAYER1:
             window.blit(right_1, (t, 202))
-        if Q and m_b[i]=='l':
+        elif m_b[i]=='r' and PLAYER2:
+            window.blit(right2_1, (t, 202))
+
+        if Q1 and m_b[i]=='l':
             window.blit(board_left1, (t-217.5, 202))
-        elif m_b[i]=='l':
+        elif m_b[i]=='l' and PLAYER1:
             window.blit(left_1, (t-217.5, 202))
+        elif m_b[i]=='l' and PLAYER2:
+            window.blit(left2_1, (t-217.5, 202))
         t+=217.5
     return 0
 
@@ -219,7 +284,10 @@ def block_check(m_t, m_b, ln):
 def right_move(m_t, Xsp, ln):
     w = Xsp*217.5
     for i in range(0, 15):
-        window.blit(RIGHT[i], (w, 202))
+        if PLAYER1:
+            window.blit(RIGHT[i], (w, 202))
+        elif PLAYER2:
+            window.blit(RIGHT2[i], (w, 202))
         pygame.display.flip()
         m_b = 'xxxx1xxx1xxxxxxxxx1xxxxxxx'
         block_check(m_t, m_b, ln)
@@ -228,7 +296,10 @@ def right_move(m_t, Xsp, ln):
 def left_move(m_t, Xsp, ln):
     w = (Xsp-1) * 217.5
     for i in range(0, 15):
-        window.blit(LEFT[i], (w, 202))
+        if PLAYER1:
+            window.blit(LEFT[i], (w, 202))
+        if PLAYER2:
+            window.blit(LEFT2[i], (w, 202))
         pygame.display.flip()
         m_b = 'xxxx1xxx1xxxxxxxxx1xxxxxxx'
         block_check(m_t, m_b, ln)
@@ -243,6 +314,23 @@ def app_board(m_t, Xsp, ln):
         block_check(m_t, m_b, ln)
         clock.tick(14)
 
+def app_sword(m_t, Xsp, ln):
+    w = Xsp * 217.5
+    for i in range(0, 3):
+        window.blit(APP_SWORD[i], (w, 202))
+        pygame.display.flip()
+        m_b = 'xxxx1xxx1xxxxxxxxx1xxxxxxx'
+        block_check(m_t, m_b, ln)
+        clock.tick(14)
+
+def app_fight(m_t, Xsp, ln):
+    w = Xsp * 217.5
+    for i in range(0, 3):
+        window.blit(APP_FIGHT[i], (w, 202))
+        pygame.display.flip()
+        m_b = 'xxxx1xxx1xxxxxxxxx1xxxxxxx'
+        block_check(m_t, m_b, ln)
+        clock.tick(14)
 
 def board_right(m_t, Xsp, ln):
     w = Xsp * 217.5
@@ -406,13 +494,23 @@ while flag:
             block_check(map_three0, map_bust0, ln)
 
         for event in pygame.event.get():
+            pressed = pygame.mouse.get_pressed()
+            if pressed[0] and Q2:
+                app_fight(map_three0, Xsp, ln)
             if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_1:
+                    PLAYER1 = True
+                    PLAYER2 = False
+                if event.key == pygame.K_2:
+                    PLAYER1 = False
+                    PLAYER2 = True
                 if event.key == pygame.K_d:
                     if X<25:
                         right = True
-                        if Q:
+                        if Q1:
                             board_right(map_three0, Xsp, ln)
                         else:
+                            Q2 = False
                             right_move(map_three0, Xsp, ln)
                         X += 1
                         Xsp+=1
@@ -421,9 +519,10 @@ while flag:
                 if event.key == pygame.K_a:
                     if X>0:
                         left = True
-                        if Q:
+                        if Q1:
                             board_left(map_three0, Xsp, ln)
                         else:
+                            Q2 = False
                             left_move(map_three0, Xsp, ln)
                         X -= 1
                         Xsp -= 1
@@ -431,19 +530,24 @@ while flag:
                     else:
                         left = False
 
-                if event.key == pygame.K_s and Q and map_three0[2][X]=='3':
+                if event.key == pygame.K_s and Q1 and map_three0[2][X]=='3':
                     board_down(map_three0, Xsp, ln)
 
-                if event.key == pygame.K_w and Q and map_three0[0][X]=='0':
+                if event.key == pygame.K_w and Q1 and map_three0[0][X]=='0':
                     board_high(map_three0, Xsp, ln)
 
                 if event.key == pygame.K_q:
-                    Q = True
-                    app_board(map_three0, Xsp, ln)
+                    if PLAYER1:
+                        Q1 = True
+                        app_board(map_three0, Xsp, ln)
+                    if PLAYER2:
+                        Q2 = True
+                        app_sword(map_three0, Xsp, ln)
                     map_bust0 = map_bust0[:X] + 'rx' + map_bust0[X + 2:]
 
                 if event.key == pygame.K_x:
-                    Q = False
+                    Q1 = False
+                    Q2 = False
 
     if level_1:
         flag_levels = False
