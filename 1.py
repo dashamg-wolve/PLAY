@@ -215,6 +215,7 @@ ANIM_ENEMY3 = [enemy3, anim_enemy3_1, anim_enemy3_2]
 
 minus_life1 = pygame.image.load('-жизнь/игрок.png')
 minus_life2 = pygame.image.load('-жизнь/враг1.png')
+minus_life3 = pygame.image.load('-жизнь/игрок2.png')
 
 X = 0
 Xsp = 0
@@ -258,8 +259,10 @@ def block_check(m_t, m_b, ln):
     for i in range(ln-6, ln):
         if m_b[i]=='1':
             window.blit(enemy1, (t, 202))
-        if m_b[i]=='m':
+        if m_b[i]=='m' and PLAYER1:
             window.blit(minus_life1, (t, 202))
+        elif m_b[i]=='m' and PLAYER2:
+            window.blit(minus_life3, (t, 202))
 
         if Q1 and m_b[i]=='r':
             window.blit(board_right1, (t, 202))
@@ -505,16 +508,28 @@ while flag:
                     PLAYER1 = False
                     PLAYER2 = True
                 if event.key == pygame.K_d:
-                    if X<25:
+                    if X<24:
                         right = True
                         if Q1:
                             board_right(map_three0, Xsp, ln)
                         else:
                             Q2 = False
                             right_move(map_three0, Xsp, ln)
-                        X += 1
-                        Xsp+=1
-                        map_bust0 = 'x' + map_bust0[:X - 1] + 'r' + map_bust0[X + 1:]
+                        if map_bust0[X+1]=='1':
+                            X+=1
+                            ln += 1
+                            if Q1:
+                                board_right(map_three0, Xsp, ln)
+                            else:
+                                Q2 = False
+                                right_move(map_three0, Xsp, ln)
+                            map_bust0 = map_bust0[:X - 1] + 'x1r' + map_bust0[X + 2:]
+                            Xsp += 1
+                            X+=1
+                        else:
+                            X += 1
+                            Xsp += 1
+                            map_bust0 = map_bust0[:X - 1] + 'xr' + map_bust0[X + 1:]
 
                 if event.key == pygame.K_a:
                     if X>0:
@@ -524,9 +539,21 @@ while flag:
                         else:
                             Q2 = False
                             left_move(map_three0, Xsp, ln)
-                        X -= 1
-                        Xsp -= 1
-                        map_bust0 = map_bust0[:X] + 'lx' + map_bust0[X + 2:]
+                        if map_bust0[X-1]=='1':
+                            X-=1
+                            ln -= 1
+                            if Q1:
+                                board_left(map_three0, Xsp, ln)
+                            else:
+                                Q2 = False
+                                left_move(map_three0, Xsp, ln)
+                            map_bust0 = map_bust0[:X - 1] + 'l1x' + map_bust0[X + 2:]
+                            X -= 1
+                            Xsp -= 1
+                        else:
+                            X -= 1
+                            Xsp-=1
+                            map_bust0 = map_bust0[:X] + 'lx' + map_bust0[X + 2:]
                     else:
                         left = False
 
