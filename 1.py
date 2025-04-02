@@ -217,6 +217,9 @@ minus_life1 = pygame.image.load('-жизнь/игрок.png')
 minus_life2 = pygame.image.load('-жизнь/враг1.png')
 minus_life3 = pygame.image.load('-жизнь/игрок2.png')
 
+game_over = pygame.image.load('game over.png')
+win = pygame.image.load('win.png')
+
 X = 0
 Xsp = 0
 Q1 = False
@@ -225,6 +228,9 @@ right = False
 left = False
 PLAYER1 = True
 PLAYER2 = False
+WIN = False
+OVER = False
+FIGHT = False
 
 map_three0 = ['xx0xxxxxxxxxxxxxxxxxxxxxxx',
              '12121212121212121212121212',
@@ -385,10 +391,12 @@ def board_down(m_t, Xsp, ln):
         clock.tick(5)
 
 def anim_enemy(m_t, m_b, ln, Xsp, X):
+    global FIGHT
     if 'r' in m_b:
         ind = m_b.index('r')
         w = (Xsp+1) * 217.5
         if m_b[ind+1]=='1':
+            FIGHT = True
             for i in range(3):
                 window.blit(ANIM_ENEMY1[i], (w, 202))
                 pygame.display.flip()
@@ -399,6 +407,13 @@ def anim_enemy(m_t, m_b, ln, Xsp, X):
             block_check(m_t, m_b, ln)
             pygame.display.flip()
             clock.tick(5)
+
+def finish_game():
+    if OVER:
+        window.blit(game_over, (300, 120))
+    elif WIN:
+        window.blit(win, (300, 120))
+        window.blit(text_surf8, (860, 253))
 
 while flag:
     if flag_start: # вход и регистрация
@@ -479,6 +494,19 @@ while flag:
 
     if level_0:
         anim_enemy(map_three0, map_bust0, ln, Xsp, X)
+        if FIGHT:
+            if PLAYER1 and int(text_heart)>0:
+                text_heart = str(int(text_heart)-1)
+                text_surf2 = font.render(text_heart, True, (0, 0, 0))
+                FIGHT = False
+            elif PLAYER2 and int(text_heart2) > 0:
+                text_heart2 = str(int(text_heart2)-1)
+                text_surf4 = font.render(text_heart2, True, (0, 0, 0))
+                FIGHT = False
+        if text_heart=='0' and text_heart2=='0':
+            level_0 = False
+            OVER = True
+            finish_game()
         flag_levels = False # движение игрока
         if Xsp==3 and right and ln<26:
             right = False
@@ -493,11 +521,23 @@ while flag:
             Xsp+=1
             ln-=1
             block_check(map_three0, map_bust0, ln)
-        else:
+        elif text_heart!='0' and text_heart2!='0':
             block_check(map_three0, map_bust0, ln)
 
         for event in pygame.event.get():
+            pos = pygame.mouse.get_pos()
+            if event.type == pygame.QUIT:
+                flag = False
+                pygame.quit()
+                exit()
             pressed = pygame.mouse.get_pressed()
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if 1186 <= pos[0] <= 1300 and 0 <= pos[1] <= 27 and level_0:
+                    level_0 = False
+                    OVER = True
+                    finish_game()
+
             if pressed[0] and Q2:
                 app_fight(map_three0, Xsp, ln)
             if event.type == pygame.KEYDOWN:
@@ -508,6 +548,17 @@ while flag:
                     PLAYER1 = False
                     PLAYER2 = True
                 if event.key == pygame.K_d:
+                    if X==24:
+                        WIN = True
+                        if text_money == '0':
+                            text_money = '100'
+                        elif str(text_money)[0] == 1:
+                            text_money = str(int(text_money) * 5)
+                        else:
+                            text_money = str(int(text_money) * 10)
+                        text_surf8 = font.render(text_money, True, (0, 0, 0))
+                        finish_game()
+                        level_0 = False
                     if X<24:
                         right = True
                         if Q1:
@@ -626,34 +677,37 @@ while flag:
             exit()
 
         elif element.type == pygame.MOUSEBUTTONDOWN:
-            if 73 <= pos[0] <= 185 and 69 <= pos[1] <= 174 and flag_levels:
+            if 300 <= pos[0] <= 1063 and 120 <= pos[1] <= 517 and (WIN == True or OVER):
+                flag_levels = True
+
+            if 73 <= pos[0] <= 185 and 69 <= pos[1] <= 174 and flag_levels and (not WIN or not OVER):
                 level_0 = True
 
-            if 254 <= pos[0] <= 365 and 97 <= pos[1] <= 203 and flag_levels:
+            if 254 <= pos[0] <= 365 and 97 <= pos[1] <= 203 and flag_levels and (not WIN or not OVER):
                 level_1 = True
 
-            if 448 <= pos[0] <= 557 and 70 <= pos[1] <= 178 and flag_levels:
+            if 448 <= pos[0] <= 557 and 70 <= pos[1] <= 178 and flag_levels and (not WIN or not OVER):
                 level_2 = True
 
-            if 626 <= pos[0] <= 735 and 137 <= pos[1] <= 243 and flag_levels:
+            if 626 <= pos[0] <= 735 and 137 <= pos[1] <= 243 and flag_levels and (not WIN or not OVER):
                 level_3 = True
 
-            if 138 <= pos[0] <= 246 and 277 <= pos[1] <= 384 and flag_levels:
+            if 138 <= pos[0] <= 246 and 277 <= pos[1] <= 384 and flag_levels and (not WIN or not OVER):
                 level_4 = True
 
-            if 419 <= pos[0] <= 530 and 241 <= pos[1] <= 345 and flag_levels:
+            if 419 <= pos[0] <= 530 and 241 <= pos[1] <= 345 and flag_levels and (not WIN or not OVER):
                 level_5 = True
 
-            if 634 <= pos[0] <= 744 and 321 <= pos[1] <= 427 and flag_levels:
+            if 634 <= pos[0] <= 744 and 321 <= pos[1] <= 427 and flag_levels and (not WIN or not OVER):
                 level_6 = True
 
-            if 84 <= pos[0] <= 193 and 466 <= pos[1] <= 574 and flag_levels:
+            if 84 <= pos[0] <= 193 and 466 <= pos[1] <= 574 and flag_levels and (not WIN or not OVER):
                 level_7 = True
 
-            if 321 <= pos[0] <= 432 and 400 <= pos[1] <= 509 and flag_levels:
+            if 321 <= pos[0] <= 432 and 400 <= pos[1] <= 509 and flag_levels and (not WIN or not OVER):
                 level_8 = True
 
-            if 519 <= pos[0] <= 631 and 478 <= pos[1] <= 588 and flag_levels:
+            if 519 <= pos[0] <= 631 and 478 <= pos[1] <= 588 and flag_levels and (not WIN or not OVER):
                 level_9 = True
 
             if 0 <= pos[0] <= 56 and 235 <= pos[1] <= 390 and flag_levels: # переход на данные игрока
